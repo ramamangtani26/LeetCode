@@ -1,27 +1,28 @@
 class Solution {
     public void setZeroes(int[][] matrix) {
-        int rows=matrix.length;
-        int cols=matrix[0].length;
-        int[][]copy=new int[rows][cols];
-        for(int i=0;i<rows;i++){
-            for(int j=0;j<cols;j++){
+       
+        int row=matrix.length;
+        int col=matrix[0].length;
+         int[][]copy=new int[row][col];
+        for(int i=0;i<row;i++){
+            for(int j=0;j<col;j++){
                 copy[i][j]=matrix[i][j];
             }
         }
-        for(int i=0;i<matrix.length;i++){
-            for(int j=0;j<matrix[0].length;j++){
+        for(int i=0;i<row;i++){
+            for(int j=0;j<col;j++){
                 if(matrix[i][j]==0){
-                    for(int k=0;k<rows;k++){
+                    for(int k=0;k<row;k++){
                         copy[k][j]=0;
                     }
-                    for(int k=0;k<cols;k++){
+                    for(int k=0;k<col;k++){
                         copy[i][k]=0;
                     }
                 }
             }
         }
-        for(int i=0;i<matrix.length;i++){
-            for(int j=0;j<cols;j++){
+        for(int i=0;i<row;i++){
+            for(int j=0;j<col;j++){
                 matrix[i][j]=copy[i][j];
             }
         }
