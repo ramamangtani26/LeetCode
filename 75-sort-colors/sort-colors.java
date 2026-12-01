@@ -14,19 +14,22 @@ class Solution {
                 count2++;
             }
         }
-        int idx=0;
+        int ind=0;
         while(count0!=0){
-            nums[idx++]=0;
+            nums[ind]=0;
+            ind++;
             count0--;
         }
         while(count1!=0){
-            nums[idx++]=1;
+            nums[ind]=1;
+            ind++;
             count1--;
         }
         while(count2!=0){
-            nums[idx++]=2;
+            nums[ind]=2;
+            ind++;
             count2--;
         }
-       
+
     }
 }
