@@ -1,12 +1,12 @@
 class Solution {
     public boolean isIsomorphic(String s, String t) {
-       HashMap<Character,Character> map=new HashMap<>();
-       HashMap<Character,Character> map2=new HashMap<>();
-       for(int i=0;i<s.length();i++){
+        HashMap<Character,Character> map1=new HashMap<>();
+        HashMap<Character,Character> map2=new HashMap<>();
+        for(int i=0;i<s.length();i++){
             char ch=s.charAt(i);
             char bh=t.charAt(i);
-            if(map.containsKey(ch)){
-                if(map.get(ch)!=bh){
+            if(map1.containsKey(ch)){
+                if(map1.get(ch)!=bh){
                     return false;
                 }
             }
@@ -15,9 +15,10 @@ class Solution {
                     return false;
                 }
             }
-            map.put(ch,bh);
+            map1.put(ch,bh);
             map2.put(bh,ch);
-       }
-       return true;
+        }
+        return true;
+
     }
 }
