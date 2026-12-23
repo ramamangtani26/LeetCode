@@ -17,7 +17,8 @@ class Solution {
             curr.next=prev;
             prev=curr;
             curr=next;
+            
         }
-        return prev;
+    return prev;
     }
 }
