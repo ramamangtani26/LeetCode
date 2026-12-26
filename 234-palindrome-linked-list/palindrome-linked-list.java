@@ -9,18 +9,18 @@
  * }
  */
 class Solution {
-    public ListNode middle(ListNode head){
+    public ListNode middleofLL(ListNode head){
         ListNode slow=head;
         ListNode fast=head;
-        while(fast.next!=null &&fast.next.next!=null){
+        while(fast.next!=null && fast.next.next!=null){
             slow=slow.next;
             fast=fast.next.next;
         }
         return slow;
     }
-    public ListNode reverse(ListNode head){
-        ListNode prev=null;
+    public ListNode reverseofLL(ListNode head){
         ListNode curr=head;
+        ListNode prev=null;
         while(curr!=null){
             ListNode next=curr.next;
             curr.next=prev;
@@ -30,13 +30,10 @@ class Solution {
         return prev;
     }
     public boolean isPalindrome(ListNode head) {
-        if(head==null ||head.next==null){
-            return true;
-        }
-        ListNode firstHalfend=middle(head);
-        ListNode secondHalfStart=reverse(firstHalfend.next);
+        ListNode middle=middleofLL(head);
+        ListNode reverse=reverseofLL(middle.next);
         ListNode f1=head;
-        ListNode f2=secondHalfStart;
+        ListNode f2=reverse;
         while(f2!=null){
             if(f1.val!=f2.val){
                 return false;
@@ -45,5 +42,6 @@ class Solution {
             f2=f2.next;
         }
         return true;
+
     }
 }
