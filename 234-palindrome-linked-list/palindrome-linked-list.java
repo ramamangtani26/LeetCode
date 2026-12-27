@@ -13,19 +13,19 @@ class Solution {
         ListNode slow=head;
         ListNode fast=head;
         while(fast.next!=null && fast.next.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
+           slow=slow.next;
+           fast=fast.next.next;
         }
         return slow;
     }
     public ListNode reverseofLL(ListNode head){
-        ListNode curr=head;
         ListNode prev=null;
+        ListNode curr=head;
         while(curr!=null){
-            ListNode next=curr.next;
+            ListNode Next=curr.next;
             curr.next=prev;
             prev=curr;
-            curr=next;
+            curr=Next;
         }
         return prev;
     }
