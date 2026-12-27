@@ -10,24 +10,24 @@
  */
 class Solution {
     public ListNode reverseBetween(ListNode head, int left, int right) {
-        ListNode dummy=new ListNode(0);
-        dummy.next=head;
-        ListNode leftpre=dummy;
+        ListNode summy=new ListNode(0);
+        summy.next=head;
+        ListNode leftpre=summy;
         ListNode curr=head;
         for(int i=0;i<left-1;i++){
-            curr=curr.next;
             leftpre=leftpre.next;
+            curr=curr.next;
         }
-        ListNode prev=null;
         ListNode subhead=curr;
+        ListNode prev=null;
         for(int i=0;i<=right-left;i++){
-            ListNode Newnext=curr.next;
+            ListNode Next=curr.next;
             curr.next=prev;
             prev=curr;
-            curr=Newnext;
+            curr=Next;
         }
         leftpre.next=prev;
         subhead.next=curr;
-        return dummy.next;
+        return summy.next;
     }
 }
