@@ -12,7 +12,7 @@ class Solution {
     public ListNode middleofLL(ListNode head){
         ListNode slow=head;
         ListNode fast=head;
-        while(fast.next!=null && fast.next.next!=null){
+        while(fast!=null && fast.next!=null){
            slow=slow.next;
            fast=fast.next.next;
         }
@@ -31,7 +31,7 @@ class Solution {
     }
     public boolean isPalindrome(ListNode head) {
         ListNode middle=middleofLL(head);
-        ListNode reverse=reverseofLL(middle.next);
+        ListNode reverse=reverseofLL(middle);
         ListNode f1=head;
         ListNode f2=reverse;
         while(f2!=null){
