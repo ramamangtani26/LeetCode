@@ -18,28 +18,23 @@ class Solution {
         if(head==null){
             return null;
         }
-        HashMap<Node,Node> map=new HashMap<>();
         Node oldTemp=head;
         Node newHead=new Node(head.val);
         Node newTemp=newHead;
+        HashMap<Node,Node> map=new HashMap<>();
         map.put(oldTemp,newTemp);
         oldTemp=oldTemp.next;
         while(oldTemp!=null){
             Node Next=new Node(oldTemp.val);
             map.put(oldTemp,Next);
-            newTemp.next=Next;
             oldTemp=oldTemp.next;
+            newTemp.next=Next;
             newTemp=newTemp.next;
-        }
+        }   
         oldTemp=head;
         newTemp=newHead;
         while(oldTemp!=null){
-            if(oldTemp.random!=null){
-                newTemp.random=map.get(oldTemp.random);
-            }
-            else{
-                newTemp.random=null;
-            }
+            newTemp.random=map.get(oldTemp.random);
             oldTemp=oldTemp.next;
             newTemp=newTemp.next;
         }
