@@ -12,12 +12,11 @@ class Solution {
     public Node flatten(Node head) {
         Node curr=head;
         while(curr!=null){
-            Node Next=curr.next;
-            if(curr.child!=null){
-                curr.next=flatten(curr.child);
-                curr.next.prev=curr;
-                curr.child=null;
-            
+        if(curr.child!=null){
+            Node Next=curr.next; 
+            curr.next=flatten(curr.child);
+            curr.next.prev=curr;
+            curr.child=null;
             while(curr.next!=null){
                 curr=curr.next;
             }
@@ -25,8 +24,8 @@ class Solution {
                 curr.next=Next;
                 Next.prev=curr;
             }
-            }
-            curr=curr.next;
+        }
+        curr=curr.next;
         }
         return head;
     }
