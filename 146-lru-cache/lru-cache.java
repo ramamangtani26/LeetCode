@@ -1,8 +1,4 @@
 class LRUCache {
-    HashMap<Integer,Node> map=new HashMap<>();
-    Node head=new Node(-1,-1);
-    Node tail=new Node(-1,-1);
-    int cap;
     class Node{
         int key;
         int value;
@@ -12,7 +8,16 @@ class LRUCache {
             this.key=key;
             this.value=value;
         }
+    }
+    HashMap<Integer,Node> map=new HashMap<>();
+    int cap;
+    Node head=new Node(-1,-1);
+    Node tail=new Node(-1,-1);
 
+    public LRUCache(int capacity) {
+        this.cap=capacity;
+        head.next=tail;
+        tail.prev=head;
     }
     public void insertAtHead(Node node){
         Node temp=head.next;
@@ -27,45 +32,35 @@ class LRUCache {
         b.next=a;
         a.prev=b;
     }
-    public LRUCache(int capacity) {
-        this.cap=capacity;
-        head.next=tail;
-        tail.prev=head;
-    }
-    
     public int get(int key) {
         if(map.containsKey(key)){
             Node node=map.get(key);
             remove(node);
             insertAtHead(node);
-            return node.value;  
+            return(node.value);
         }
         return -1;
     }
     
     public void put(int key, int value) {
-        if(!map.containsKey(key)){
-            Node newNode=new Node(key,value);
-            if(map.size()<cap){
-                insertAtHead(newNode);
-                map.put(key,newNode);
-            }
-            else{
-                Node del=tail.prev;
-                remove(del);
-                map.remove(del.key);
-                insertAtHead(newNode);
-                map.put(key,newNode);
-            }
-        }
-        else{
+        if(map.containsKey(key)){
             Node node=map.get(key);
             remove(node);
             node.value=value;
             insertAtHead(node);
+            map.put(key,node);
         }
+        else{
+            Node newNode=new Node(key,value);
+            if(!(map.size()<cap)){
+                Node node=tail.prev;
+                remove(node);
+                map.remove(node.key);
+            }
+            insertAtHead(newNode);
+            map.put(key,newNode);
         }
-    
+    }
 }
 
 /**
