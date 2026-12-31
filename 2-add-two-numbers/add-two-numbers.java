@@ -14,7 +14,7 @@ class Solution {
         ListNode res=new ListNode(0);
         ListNode ptr=res;
         while(l1!=null || l2!=null){
-            int sum=carry;
+            int sum=0+carry;
             if(l1!=null){
                 sum+=l1.val;
                 l1=l1.next;
@@ -25,11 +25,14 @@ class Solution {
             }
             carry=sum/10;
             sum=sum%10;
-            ptr.next=new ListNode(sum);
+            ListNode node=new ListNode(sum);
+            ptr.next=node;
             ptr=ptr.next;
         }
         if(carry==1){
-            ptr.next=new ListNode(1);
+            ListNode newNode=new ListNode(1);
+            ptr.next=newNode;
+            ptr=ptr.next;
         }
         return res.next;
     }
