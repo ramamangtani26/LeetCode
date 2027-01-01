@@ -7,14 +7,12 @@ class Solution {
             if(i>ind && arr[i]==arr[i-1]){
                 continue;
             }
-            if(arr[i]>target){
-                break;
-            }
+            if(target>=arr[i]){
         
                 list.add(arr[i]);
                 findcomb(i+1,target-arr[i],arr,ans,list);
                 list.remove((Integer)arr[i]);
-            
+            }
         }
         return ans;
     }
